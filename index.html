@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+    <!-- ======================================================================
+         [第 1 區：SEO 搜尋引擎與分頁標題（對應第七週講義）]
+         ====================================================================== -->
+    <meta name="description" content="王宥心（Yuiko）的個人線上履歷，世新大學廣播電視電影學系電視組，專長影片剪輯、平面美編、攝影與藝術創作。" />
+    <meta name="author" content="王宥心 (Yuiko)" />
+    <title>王宥心 (Yuiko) 的個人線上履歷 | Personal Resume</title>
+
+    <!-- Bootstrap 5 核心 CSS (CDN，直接貼上 GitHub 即可生效，無須額外下載) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+
+    <!-- Font Awesome 6 免費圖示庫 (CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Google Fonts 雲端字型：思源黑體 (Noto Sans TC) + 英文標題字型（對應第九週講義） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,400;0,600;0,800;1,400&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Saira+Extra+Condensed:wght@500;700&display=swap" rel="stylesheet" />
+
+    <style>
+        /* ==========================================================================
+           PART A：Start Bootstrap - Resume 模板基礎架構樣式
+           （已內嵌於單檔中，貼到 GitHub Pages 不會缺檔）
+           ========================================================================== */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            padding-top: 3.375rem;
+            color: #495057;
+            background-color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        @media (min-width: 992px) {
+            body {
+                padding-top: 0;
+                padding-left: 17rem;
+            }
+        }
+
+        h1, h2, h3, h4, h5, h6,
+        .h1, .h2, .h3, .h4, .h5, .h6 {
+            color: #343a40;
+            font-weight: 700;
+        }
+
+        h1, .h1 {
+            font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+            line-height: 1.15;
+            font-weight: 800;
+        }
+
+        h2, .h2 {
+            font-size: clamp(2rem, 3.8vw, 2.9rem);
+        }
+
+        h3, .h3 {
+            font-size: 1.5rem;
+        }
+
+        p.lead {
+            font-size: 1.125rem;
+            font-weight: 400;
+            line-height: 1.85;
+        }
+
+        .subheading {
+            font-weight: 500;
+            font-size: 1.15rem;
+            color: #6c757d;
+        }
+
+        .bg-primary {
+            background-color: rgb(var(--bs-primary-rgb)) !important;
+        }
+
+        .text-primary {
+            color: rgb(var(--bs-primary-rgb)) !important;
+        }
+
+        a {
+            color: var(--bs-link-color);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: var(--bs-link-hover-color);
+            text-decoration: underline;
+        }
+
+        /* 左側固定導覽列 (#sideNav) */
+        #sideNav {
+            background-color: rgb(var(--bs-primary-rgb)) !important;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        #sideNav .navbar-nav .nav-item .nav-link {
+            font-weight: 600;
+            letter-spacing: 0.08rem;
+            padding: 0.55rem 1rem;
+            color: rgba(255, 255, 255, 0.78);
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+        #sideNav .navbar-nav .nav-item .nav-link:hover,
+        #sideNav .navbar-nav .nav-item .nav-link.active {
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        @media (min-width: 992px) {
+            #sideNav {
+                text-align: center;
+                position: fixed;
+                top: 0;
+                left: 0;
+                display: flex;
+                flex-direction: column;
+                width: 17rem;
+                height: 100vh;
+                padding: 1.5rem 1rem;
+                box-shadow: 2px 0 18px rgba(0, 0, 0, 0.08);
+            }
+            #sideNav .navbar-brand {
+                display: flex;
+                margin: auto auto 0;
+                padding: 0.5rem;
+            }
+            #sideNav .navbar-brand .img-profile {
+                width: 10rem;
+                height: 10rem;
+                object-fit: cover;
+                border: 0.5rem solid rgba(255, 255, 255, 0.24);
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+                background-color: rgba(255, 255, 255, 0.14);
+            }
+            #sideNav .navbar-collapse {
+                display: flex;
+                align-items: flex-start;
+                flex-grow: 0;
+                width: 100%;
+                margin-bottom: auto;
+                margin-top: 1.25rem;
+            }
+            #sideNav .navbar-collapse .navbar-nav {
+                flex-direction: column;
+                width: 100%;
+            }
+            #sideNav .navbar-collapse .navbar-nav .nav-item {
+                display: block;
+            }
+            #sideNav .navbar-collapse .navbar-nav .nav-item .nav-link {
+                display: block;
+                border-radius: 0.5rem;
+            }
+            #sideNav .navbar-collapse .navbar-nav .nav-item .nav-link.active {
+                background-color: rgba(255, 255, 255, 0.18);
+            }
+        }
+
+        /* 履歷內容區塊 (.resume-section) */
+        section.resume-section {
+            display: flex;
+            align-items: center;
+            padding: 4.5rem 1.5rem;
+            min-height: 75vh;
+        }
+
+        section.resume-section .resume-section-content {
+            width: 100%;
+            max-width: 68rem;
+        }
+
+        @media (min-width: 768px) {
+            section.resume-section {
+                min-height: 100vh;
+                padding: 5rem 3rem;
+            }
+        }
+
+        @media (min-width: 992px) {
+            section.resume-section {
+                padding: 5rem 3.5rem;
+            }
+        }
+
+        /* 社群圖示按鈕 (.social-icons) */
+        .social-icons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+        }
+
+        .social-icons .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 3.35rem;
+            width: 3.35rem;
+            background-color: #495057;
+            color: #ffffff;
+            border-radius: 100%;
+            font-size: 1.4rem;
+            transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            text-decoration: none;
+        }
+
+        .social-icons .social-icon:hover {
+            color: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+            text-decoration: none;
+        }
+
+        /* 專業技能圖示 (.dev-icons) */
+        .dev-icons {
+            font-size: 2.4rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.15rem;
+        }
+
+        .dev-icons .list-inline-item {
+            margin: 0;
+            color: #5c534a;
+            background-color: #ffffff;
+            border: 1px solid rgba(var(--bs-primary-rgb), 0.18);
+            border-radius: 14px;
+            padding: 0.85rem 1.25rem;
+            min-width: 6.5rem;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            box-shadow: 0 3px 10px rgba(141, 107, 83, 0.06);
+            transition: color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .dev-icons .list-inline-item:hover {
+            color: rgb(var(--bs-primary-rgb));
+            border-color: rgb(var(--bs-primary-rgb));
+            transform: translateY(-3px);
+        }
+
+        .dev-icon-badge {
+            font-size: 1.55rem;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        .dev-icon-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #6c6258;
+        }
+
+        .fa-ul {
+            margin-left: 1.75rem;
+        }
+
+        .fa-ul li {
+            margin-bottom: 0.65rem;
+            line-height: 1.75;
+        }
+
+        /* ==========================================================================
+           PART B：個人客製化視覺樣式（對應第九週 css/mystyles.css）
+           ※ 溫柔質感「焙茶奶茶色」主題配色
+           ========================================================================== */
+
+        /* 1. 全站字體與大小寫轉換控制 */
+        body, h1, h2, h3, h4, h5, h6,
+        .h1, .h2, .h3, .h4, .h5, .h6, .subheading {
+            font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+            text-transform: none; /* 取消模板預設強制英文字母大寫 */
+        }
+
+        h2 {
+            text-transform: uppercase; /* 保留章節英文大標題的大寫視覺感 */
+        }
+
+        /* 2. 全站主題色彩客製化（覆蓋 Bootstrap CSS 變數） */
+        :root {
+            /* 溫潤焙茶奶茶棕 (#8D6B53)，兼顧質感與白色文字高對比清晰度 */
+            --bs-primary-rgb: 141, 107, 83;
+            --bs-link-color: rgb(141, 107, 83);
+            --bs-link-hover-color: rgb(105, 76, 56);
+        }
+
+        .social-icons .social-icon {
+            background-color: #6f5a4b;
+        }
+
+        .social-icons .social-icon:hover {
+            background-color: rgb(var(--bs-primary-rgb));
+        }
+
+        /* 3. 履歷內容區塊背景色與柔和紋理 */
+        .resume-section {
+            /* 柔和燕麥奶茶底色 (#FAF5EE) + 細緻暖色點陣紋理 */
+            background-color: #faf5ee;
+            background-image: radial-gradient(rgba(141, 107, 83, 0.08) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* 4. Bento Grid 便當盒風格作品集樣式（第九週進階） */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .bento-item {
+            background-color: #ffffff;
+            border: 1px solid rgba(141, 107, 83, 0.16);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 6px 18px rgba(141, 107, 83, 0.06);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bento-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 26px rgba(141, 107, 83, 0.12);
+        }
+
+        .bento-item img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(141, 107, 83, 0.12);
+        }
+
+        /* YouTube 16:9 響應式影片嵌入容器 */
+        .video-embed-wrap {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 1.1rem;
+            background-color: #efe6da;
+            border: 1px solid rgba(141, 107, 83, 0.14);
+        }
+
+        .video-embed-wrap iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        @media (min-width: 768px) {
+            .bento-wide {
+                grid-column: span 2;
+            }
+            .bento-wide img {
+                height: 240px;
+            }
+        }
+
+        /* 5. Waterfall 瀑布流風格作品集樣式（備用：若改用瀑布流可直接套用以下 class） */
+        .waterfall-container {
+            column-count: 3;
+            column-gap: 20px;
+        }
+
+        .waterfall-item {
+            break-inside: avoid;
+            margin-bottom: 20px;
+            background-color: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        @media (max-width: 768px) {
+            .waterfall-container {
+                column-count: 1;
+            }
+        }
+    </style>
+</head>
+
+<body id="page-top">
+    <!-- ======================================================================
+         左側固定導覽列 (<nav id="sideNav">)
+         ====================================================================== -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" id="sideNav">
+        <a class="navbar-brand" href="#page-top">
+            <!-- 手機版導覽列顯示姓名 -->
+            <span class="d-block d-lg-none">王宥心 Yuiko</span>
+
+            <!-- 桌機版圓形大頭照：將正方形個人照放進倉庫 assets/img/my-photo.jpg 即可自動顯示 -->
+            <span class="d-none d-lg-block">
+                <img
+                    class="img-fluid img-profile rounded-circle mx-auto mb-2"
+                    src="assets/img/my-photo.jpg"
+                    alt="王宥心 (Yuiko) 的大頭照"
+                    onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Crect width=%22200%22 height=%22200%22 fill=%22%23ffffff26%22/%3E%3Ccircle cx=%22100%22 cy=%2276%22 r=%2234%22 fill=%22%23fff8f0d9%22/%3E%3Cpath d=%22M40 176 C40 132, 160 132, 160 176%22 fill=%22%23fff8f0d9%22/%3E%3C/svg%3E';"
+                />
+            </span>
+        </a>
+
+        <!-- 手機版漢堡選單按鈕 -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive"
+            aria-controls="navbarResponsive" aria-expanded="false" aria-label="切換導覽選單">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- 導覽選單項目 -->
+        <div class="collapse navbar-collapse" id="navbarResponsive">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link active" href="#about">關於我</a></li>
+                <li class="nav-item"><a class="nav-link" href="#experience">個人經歷</a></li>
+                <li class="nav-item"><a class="nav-link" href="#education">學歷背景</a></li>
+                <li class="nav-item"><a class="nav-link" href="#skills">專業技能</a></li>
+                <li class="nav-item"><a class="nav-link" href="#interests">個人興趣</a></li>
+                <li class="nav-item"><a class="nav-link" href="#awards">榮譽獎項</a></li>
+                <li class="nav-item"><a class="nav-link" href="#portfolio">作品集展示</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ======================================================================
+         右側主要內容展示區
+         ====================================================================== -->
+    <main class="container-fluid p-0">
+
+        <!-- ==================================================================
+             [第 2 區：關於我與聯絡資訊 (#about) — 第七週重點]
+             ================================================================== -->
+        <section class="resume-section" id="about">
+            <div class="resume-section-content">
+                <h1 class="mb-0">
+                    <span class="text-primary">王</span>宥心
+                </h1>
+                <div class="fs-4 fw-semibold text-secondary mt-1 mb-2">Yuiko</div>
+
+                <div class="subheading mb-5 mt-2">
+                    台北市文山區 &middot;
+                    0998-765-432 &middot;
+                    <a href="mailto:A114032012@gmail.com">A114032012@gmail.com</a>
+                </div>
+
+                <p class="lead mb-5">
+                    你好！我是王宥心（Yuiko），目前就讀於世新大學廣播電視電影學系電視組。熱愛影像創作、攝影與視覺美學，擅長運用 Premiere Pro、Photoshop 與 Canva 進行影片剪輯與平面美編。課餘時間我也熱衷於花式滑冰與唱歌，期許能將冰上鍛鍊出的專注力與對藝術的敏銳度，融入每一件影音與設計作品之中。
+                </p>
+
+                <!-- 社群連結按鈕（已完整填入你的 GitHub、Instagram、YouTube 與 Email） -->
+                <div class="social-icons">
+                    <a class="social-icon" href="https://github.com/a114032012-create" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a class="social-icon" href="https://www.instagram.com/pupu__oishi?bqrl=c3lwODZrazh0cHRu&amp;utm_source=qr" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a class="social-icon" href="https://youtu.be/CohQI-on5JY?si=DF4TGHJ_EvdRiymv" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube 影音作品">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a class="social-icon" href="mailto:A114032012@gmail.com" aria-label="Email" title="聯絡信箱">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <hr class="m-0" />
+
+        <!-- ==================================================================
+             [第 3 區：個人經歷 (#experience) — 第八週重點]
+             ================================================================== -->
+        <section class="resume-section" id="experience">
+            <div class="resume-section-content">
+                <h2 class="mb-5">個人經歷 <span class="fs-5 text-muted fw-normal ms-1">Experience</span></h2>
+
+                <!-- 經歷項目 1 -->
+                <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
+                    <div class="flex-grow-1 pe-md-4">
+                        <h3 class="mb-1">外場服務生</h3>
+                        <div class="subheading mb-3">餐飲業</div>
+                        <p class="mb-0">
+                            負責顧客接待、點餐送餐、結帳協助與用餐環境整理維護。在尖峰時段與內外場夥伴保持高效率溝通與配合，培養出細心觀察顧客需求的能力、良好的抗壓性以及臨場應變技巧。
+                        </p>
+                    </div>
+                    <div class="flex-shrink-0 mt-2 mt-md-0">
+                        <span class="text-primary fw-semibold">工讀經歷</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="m-0" />
+
+        <!-- ==================================================================
+             [第 4 區：學歷背景 (#education) — 第八週重點]
+             ================================================================== -->
+        <section class="resume-section" id="education">
+            <div class="resume-section-content">
+                <h2 class="mb-5">學歷背景 <span class="fs-5 text-muted fw-normal ms-1">Education</span></h2>
+
+                <!-- 學歷項目 1（大學） -->
+                <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
+                    <div class="flex-grow-1 pe-md-4">
+                        <h3 class="mb-1">世新大學（Shih Hsin University）</h3>
+                        <div class="subheading mb-3">廣播電視電影學系 電視組 學士班</div>
+                        <div>主修影視製作、影音剪輯敘事與媒體傳播相關領域</div>
+                    </div>
+                    <div class="flex-shrink-0 mt-2 mt-md-0">
+                        <span class="text-primary fw-semibold">就讀中</span>
+                    </div>
+                </div>
+
+                <!-- 學歷項目 2（高中） -->
+                <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
+                    <div class="flex-grow-1 pe-md-4">
+                        <h3 class="mb-1">靜修高中（臺北市私立靜修高級中學）</h3>
+                        <div class="subheading mb-3">高中部</div>
+                    </div>
+                    <div class="flex-shrink-0 mt-2 mt-md-0">
+                        <span class="text-primary fw-semibold">畢業</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="m-0" />
+
+        <!-- ==================================================================
+             [第 5 區：專業技能 (#skills) — 第八週重點]
+             ================================================================== -->
+        <section class="resume-section" id="skills">
+            <div class="resume-section-content">
+                <h2 class="mb-5">專業技能 <span class="fs-5 text-muted fw-normal ms-1">Skills</span></h2>
+
+                <div class="subheading mb-3">熟悉軟體 &amp; 創作工具</div>
+                <ul class="list-inline dev-icons mb-4">
+                    <li class="list-inline-item" title="Adobe Premiere Pro">
+                        <span class="dev-icon-badge">Pr</span>
+                        <span class="dev-icon-label">Premiere Pro</span>
+                    </li>
+                    <li class="list-inline-item" title="Adobe Photoshop">
+                        <span class="dev-icon-badge">Ps</span>
+                        <span class="dev-icon-label">Photoshop</span>
+                    </li>
+                    <li class="list-inline-item" title="Canva">
+                        <i class="fas fa-palette"></i>
+                        <span class="dev-icon-label">Canva</span>
+                    </li>
+                    <li class="list-inline-item" title="攝影與視覺創作">
+                        <i class="fas fa-camera"></i>
+                        <span class="dev-icon-label">攝影創作</span>
+                    </li>
+                </ul>
+
+                <div class="subheading mb-3 mt-4">專業能力與創作專長</div>
+                <ul class="fa-ul mb-0">
+                    <li>
+                        <span class="fa-li"><i class="fas fa-check text-primary"></i></span>
+                        <strong>影片剪輯與後製</strong>：熟悉使用 Adobe Premiere Pro 進行影片剪輯、節奏掌握、字幕編排與影音敘事整合。
+                    </li>
+                    <li>
+                        <span class="fa-li"><i class="fas fa-check text-primary"></i></span>
+                        <strong>平面美編與視覺排版</strong>：靈活運用 Adobe Photoshop 與 Canva 製作吸睛的社群圖文、海報視覺與簡報版面。
+                    </li>
+                    <li>
+                        <span class="fa-li"><i class="fas fa-check text-primary"></i></span>
+                        <strong>藝術美感與攝影構圖</strong>：具備細膩的色彩感受力與畫面構圖思維，擅長以鏡頭捕捉光影層次與生活氛圍。
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <hr class="m-0" />
+
+        <!-- ==================================================================
+             [第 6 區：個人興趣 (#interests) — 第八週重點]
+             ================================================================== -->
+        <section class="resume-section" id="interests">
+            <div class="resume-section-content">
+                <h2 class="mb-5">個人興趣 <span class="fs-5 text-muted fw-normal ms-1">Interests</span></h2>
+                <p class="mb-3" style="line-height: 1.85;">
+                    課餘時間我非常熱愛花式滑冰，在冰面上反覆練習旋轉與舞步的過程，不僅鍛鍊了身體協調與高度專注力，也培養了面對挑戰時不輕言放棄的韌性，以及將音樂與肢體結合的藝術表現力。
+                </p>
+                <p class="mb-0" style="line-height: 1.85;">
+                    此外，我也十分喜歡唱歌與攝影。平時習慣透過歌聲抒發情感，也喜歡拿起相機記錄生活中的溫柔瞬間與城市光影，這些日常累積的美感經驗，都成為我進行影片剪輯與平面設計時源源不絕的靈感來源。
+                </p>
+            </div>
+        </section>
+
+        <hr class="m-0" />
+
+        <!-- ==================================================================
+             [第 7 區：榮譽獎項與證照 (#awards) — 第八週重點]
+             ================================================================== -->
+        <section class="resume-section" id="awards">
+            <div class="resume-section-content">
+                <h2 class="mb-5">榮譽獎項與證照 <span class="fs-5 text-muted fw-normal ms-1">Awards</span></h2>
+                <ul class="fa-ul mb-0">
+                    <li>
+                        <span class="fa-li"><i class="fas fa-trophy text-warning"></i></span>
+                        台北市體育委員會花式滑冰競賽 — 113 年花式六級 <strong>第一名</strong>
+                    </li>
+                    <li>
+                        <span class="fa-li"><i class="fas fa-trophy text-warning"></i></span>
+                        德文 A1 檢定證照
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <hr class="m-0" />
+
+        <!-- ==================================================================
+             [第 8 區：作品集展示 (#portfolio) — 第八週新增 + 第九週 Bento Grid 便當盒風]
+             ================================================================== -->
+        <section class="resume-section" id="portfolio">
+            <div class="resume-section-content">
+                <h2 class="mb-5">作品集展示 <span class="fs-5 text-muted fw-normal ms-1">Portfolio</span></h2>
+
+                <div class="bento-grid">
+                    <!-- 跨雙欄主打代表作：內嵌 YouTube 影音播放器 -->
+                    <article class="bento-item bento-wide">
+                        <div class="video-embed-wrap">
+                            <iframe
+                                src="https://www.youtube.com/embed/CohQI-on5JY"
+                                title="王宥心 (Yuiko) YouTube 影音作品"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen
+                            ></iframe>
+                        </div>
+                        <div class="small fw-bold text-primary mb-1">代表作 · 影音剪輯與影視創作</div>
+                        <h3 class="h4 mb-2">YouTube 精選影音作品</h3>
+                        <p class="small text-secondary mb-3" style="line-height: 1.75;">
+                            結合廣電系所學的影像敘事與剪輯節奏感製作而成的影音作品，歡迎直接點擊上方播放器瀏覽，或前往 YouTube 觀看完整畫質。
+                        </p>
+                        <div class="mt-auto">
+                            <a href="https://youtu.be/CohQI-on5JY?si=DF4TGHJ_EvdRiymv" target="_blank" rel="noopener" class="fw-semibold small">
+                                <i class="fab fa-youtube me-1"></i>前往 YouTube 觀看影片
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- 單欄作品卡片 2：攝影與視覺紀錄 -->
+                    <article class="bento-item">
+                        <img
+                            src="assets/img/work2.jpg"
+                            alt="攝影與日常視覺紀錄"
+                            onerror="this.onerror=null; this.src='https://placehold.co/600x380/f3eadf/8d6b53?text=Photography+%26+Visuals';"
+                        />
+                        <div class="small fw-bold text-primary mb-1">攝影創作 · Instagram</div>
+                        <h3 class="h4 mb-2">日常攝影與視覺紀錄</h3>
+                        <p class="small text-secondary mb-3" style="line-height: 1.75;">
+                            透過鏡頭捕捉生活片段與光影層次，持續累積個人影像風格與色彩美感。
+                        </p>
+                        <div class="mt-auto">
+                            <a href="https://www.instagram.com/pupu__oishi?bqrl=c3lwODZrazh0cHRu&amp;utm_source=qr" target="_blank" rel="noopener" class="fw-semibold small">
+                                <i class="fab fa-instagram me-1"></i>前往 Instagram 瀏覽
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- 單欄作品卡片 3：平面美編設計 -->
+                    <article class="bento-item">
+                        <img
+                            src="assets/img/work3.jpg"
+                            alt="美編與平面設計作品"
+                            onerror="this.onerror=null; this.src='https://placehold.co/600x380/f3eadf/8d6b53?text=Graphic+Design+%26+Art';"
+                        />
+                        <div class="small fw-bold text-primary mb-1">平面美編 · Canva / Ps</div>
+                        <h3 class="h4 mb-2">平面視覺與美編設計</h3>
+                        <p class="small text-secondary mb-3" style="line-height: 1.75;">
+                            運用 Photoshop 與 Canva 進行字體排版、色彩搭配與社群視覺設計，展現柔和且有條理的藝術美感。
+                        </p>
+                        <div class="mt-auto">
+                            <span class="small text-muted"><i class="fas fa-sparkles me-1"></i>更多作品持續更新中</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+
+    <!-- 導覽列滾動亮燈 (ScrollSpy) 與手機版點擊自動收合腳本 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const navLinks = document.querySelectorAll("#sideNav .nav-link");
+            const navbarCollapse = document.getElementById("navbarResponsive");
+            const sections = Array.from(document.querySelectorAll("section.resume-section"));
+
+            // 手機版點擊選單項目後自動收合漢堡選單
+            navLinks.forEach((link) => {
+                link.addEventListener("click", () => {
+                    if (navbarCollapse && navbarCollapse.classList.contains("show")) {
+                        const bsCollapse = bootstrap.Collapse.getOrCreateInstance(navbarCollapse);
+                        bsCollapse.hide();
+                    }
+                });
+            });
+
+            // 滾動頁面時自動標示目前所在的左側導覽項目
+            const updateActiveLink = () => {
+                const scrollPos = window.scrollY + 180;
+                let currentId = sections.length ? sections[0].id : "";
+                sections.forEach((sec) => {
+                    if (sec.offsetTop <= scrollPos) {
+                        currentId = sec.id;
+                    }
+                });
+                navLinks.forEach((link) => {
+                    const target = link.getAttribute("href").replace("#", "");
+                    link.classList.toggle("active", target === currentId);
+                });
+            };
+
+            window.addEventListener("scroll", updateActiveLink, { passive: true });
+            updateActiveLink();
+        });
+    </script>
+</body>
+</html>
